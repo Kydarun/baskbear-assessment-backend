@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Filament\Resources\Modifiers;
+
+use App\Filament\Resources\Modifiers\Pages\CreateModifier;
+use App\Filament\Resources\Modifiers\Pages\EditModifier;
+use App\Filament\Resources\Modifiers\Pages\ListModifiers;
+use App\Filament\Resources\Modifiers\Pages\ViewModifier;
+use App\Filament\Resources\Modifiers\Schemas\ModifierForm;
+use App\Filament\Resources\Modifiers\Schemas\ModifierInfolist;
+use App\Filament\Resources\Modifiers\Tables\ModifiersTable;
+use App\Models\Modifier;
+use BackedEnum;
+use UnitEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+
+class ModifierResource extends Resource
+{
+    protected static ?string $model = Modifier::class;
+    protected static string|UnitEnum|null $navigationGroup = 'Product Management';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+    public static function form(Schema $schema): Schema
+    {
+        return ModifierForm::configure($schema);
+    }
+
+    public static function infolist(Schema $schema): Schema
+    {
+        return ModifierInfolist::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return ModifiersTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListModifiers::route('/'),
+            'create' => CreateModifier::route('/create'),
+            'view' => ViewModifier::route('/{record}'),
+            'edit' => EditModifier::route('/{record}/edit'),
+        ];
+    }
+}
